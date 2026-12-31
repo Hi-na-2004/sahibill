@@ -109,8 +109,8 @@
     return {
       months, days: days(bill.from, bill.to), units, meterUnits, should, expectedTotal, difference, issues,
       verdict: errors ? (difference > 0 ? 'over' : 'mismatch') : issues.length ? 'check' : 'ok',
-      // Supply Code 6.5(b): lesser of the claim and the six-month average.
-      protest: has(bill.avgAmount) && bill.avgAmount > 0 && has(bill.total) ? Math.min(bill.total, bill.avgAmount) : null
+      // Supply Code 6.5(b): lesser of the claim and the six-month monthly average (for each month billed).
+      protest: has(bill.avgAmount) && bill.avgAmount > 0 && has(bill.total) ? Math.min(bill.total, r2(bill.avgAmount * months)) : null
     };
   }
 
