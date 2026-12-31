@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="उत्तर प्रदेश का घरेलू बिजली बिल लाइन-दर-लाइन जाँचें और हिंदी में शिकायत पत्र बनाएँ।">
+<meta name="theme-color" content="#17324d">
+<title>SahiBill | क्या आपका बिजली बिल सही है?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34"><span>SahiBill</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="en" lang="en">English</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1 data-t="title"></h1>
+    <p data-t="lead"></p>
+    <div class="samples"><span data-t="try"></span>
+      <button type="button" class="chip" data-sample="slab" data-t="s1"></button>
+      <button type="button" class="chip" data-sample="units" data-t="s2"></button>
+      <button type="button" class="chip" data-sample="ok" data-t="s3"></button>
+    </div>
+    <p class="hint" data-t="sampleNote"></p>
+  </section>
+  <div class="grid">
+    <form id="form" novalidate>
+      <fieldset><legend data-t="g1"></legend>
+        <div class="seg" role="radiogroup" aria-labelledby="areaLabel"><span id="areaLabel" class="lab" data-t="area"></span>
+          <label><input type="radio" name="area" value="urban" checked><span data-t="urban"></span></label>
+          <label><input type="radio" name="area" value="rural"><span data-t="rural"></span></label></div>
+        <label class="f"><span data-t="load"></span><input name="load" type="number" inputmode="decimal" min="0.5" step="0.5" required></label>
+        <label class="f"><span data-t="from"></span><input name="from" type="date" required></label>
+        <label class="f"><span data-t="to"></span><input name="to" type="date" required></label>
+      </fieldset>
+      <fieldset><legend data-t="g2"></legend>
+        <label class="f"><span data-t="prev"></span><input name="prev" type="number" inputmode="decimal" min="0"></label>
+        <label class="f"><span data-t="curr"></span><input name="curr" type="number" inputmode="decimal" min="0"></label>
+        <label class="f"><span data-t="units"></span><input name="units" type="number" inputmode="decimal" min="0" required></label>
+        <label class="f"><span data-t="status"></span><select name="status"><option value="ok" data-t="stOk"></option><option value="unread" data-t="stUnread"></option><option value="faulty" data-t="stFaulty"></option></select></label>
+      </fieldset>
+      <fieldset><legend data-t="g3"></legend>
+        <label class="f"><span data-t="energy"></span><input name="energy" type="number" inputmode="decimal" step="0.01"></label>
+        <label class="f"><span data-t="fixed"></span><input name="fixed" type="number" inputmode="decimal" step="0.01"></label>
+        <label class="f"><span data-t="fppas"></span><input name="fppas" type="number" step="0.01" required></label>
+        <label class="f"><span data-t="fuel"></span><input name="fuel" type="number" step="0.01"></label>
+        <label class="f"><span data-t="duty"></span><input name="duty" type="number" inputmode="decimal" step="0.01"></label>
+        <label class="f"><span data-t="arrears"></span><input name="arrears" type="number" inputmode="decimal" step="0.01"></label>
+        <label class="f"><span data-t="surcharge"></span><input name="surcharge" type="number" inputmode="decimal" step="0.01"></label>
+        <label class="f"><span data-t="total"></span><input name="total" type="number" inputmode="decimal" step="0.01" required></label>
+        <p class="hint wide" data-t="fppasNote"></p>
+      </fieldset>
+      <details><summary data-t="g4"></summary><div class="more">
+        <label class="f"><span data-t="avgUnits"></span><input name="avgUnits" type="number" inputmode="decimal" min="0"></label>
+        <label class="f"><span data-t="avgAmount"></span><input name="avgAmount" type="number" inputmode="decimal" min="0"></label>
+        <label class="f"><span data-t="name"></span><input name="name" autocomplete="name"></label>
+        <label class="f"><span data-t="account"></span><input name="account" inputmode="numeric" autocomplete="off"></label>
+        <label class="f wide"><span data-t="address"></span><input name="address" autocomplete="street-address"></label>
+      </div></details>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit" data-t="check"></button>
+      <p class="hint" data-t="privacy"></p>
+    </form>
+    <section id="result" aria-live="polite" tabindex="-1"><div class="empty"><p data-t="empty"></p></div></section>
+  </div>
+</main>
+<footer class="wrap"><p data-t="foot"></p>
+<p><a href="https://www.dvvnl.org/UploadFiles/tariffPlan/Press%20English_FY%202026-27.pdf" data-t="src1"></a> · <a href="https://uperc.org/App_File/U-P-ElectricitySupplyCode2005upto12thAmendment-pdf323201825406PM.pdf" data-t="src2"></a></p></footer>
+<script src="engine.js"></script><script src="text.js"></script><script src="app.js"></script>
+</body></html>
