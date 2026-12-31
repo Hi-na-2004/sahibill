@@ -2,6 +2,8 @@
 
 SahiBill checks a domestic electricity bill from Uttar Pradesh line by line. It says what went wrong, in Hindi or English, and writes the complaint letter.
 
+**Live demo:** https://hi-na-2004.github.io/sahibill/
+
 Made for Hack Uttar Pradesh 2026, track **AI for Bharat & Vernacular Tech**.
 
 ## What it does
