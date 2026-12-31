@@ -12,7 +12,7 @@
   function setLang(next) {
     lang = next;
     try { localStorage.setItem('lang', lang); } catch {}
-    speechSynthesis?.cancel();
+    window.speechSynthesis?.cancel();
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(n => { n.textContent = TEXT[lang][n.dataset.t]; });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
